@@ -1,0 +1,22 @@
+{
+  "name": "mi-proyecto-web-gaming",
+  "version": "1.0.0",
+  "description": "Tienda de videojuegos con CheapShark API para el examen final.",
+  "main": "index.js",
+  "scripts": {
+    "tw:watch": "tailwindcss -i ./src/input.css -o ./public/output.css --watch"
+  },
+  "keywords": [
+    "tailwind",
+    "cheapshark",
+    "javascript"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "tailwindcss": "^3.0.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.0.0"
+  }
+}

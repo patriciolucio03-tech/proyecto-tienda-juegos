@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="output.css">
+    <title>GAMESCAPE - Tu Tienda de Videojuegos</title>
+</head>
+<body class="bg-dark-background text-light-text min-h-screen">
+
+    <header class="bg-gray-800 shadow-md p-4 sticky top-0 z-10">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <h1 class="text-3xl font-bold text-red-accent">GAMESCAPE</h1>
+            <p class="text-sm text-light-text">Ofertas épicas en juegos de PC para cazadores de gangas</p>
+        </div>
+    </header>
+
+    <section class="container mx-auto p-4 md:p-6 bg-gray-card rounded-lg shadow-xl mt-4">
+        <div class="flex flex-wrap gap-4 items-center">
+            <div class="flex w-full md:w-auto flex-grow">
+                <input type="text" id="search-input" placeholder="Buscar videojuegos por nombre..."
+                       class="flex-grow p-2 rounded-l-lg 
+                       bg-gray-800 
+                       text-white 
+                       border border-gray-700 
+                       focus:ring-2 
+                       focus:ring-red-accent 
+                       focus:border-red-accent text-sm 
+                       placeholder-gray-400">
+                <button id="search-button" class="bg-red-accent hover:bg-red-dark text-white font-bold p-2 rounded-r-lg transition duration-150">
+                    Buscar
+                </button>
+            </div>
+
+            <select id="store-filter" class="p-2 rounded-lg 
+                    bg-gray-800 
+                    text-white 
+                    border border-gray-700 
+                    focus:ring-2 focus:ring-red-accent focus:border-red-accent text-sm w-full md:w-auto
+                    appearance-none">
+                <option value="">Filtrar por Tienda</option>
+                <option value="1">Steam</option>
+                <option value="7">GOG</option>
+                <option value="11">Humble Store</option>
+                <option value="25">Epic Games Store</option>
+            </select>
+
+            <select id="price-sort" class="p-2 rounded-lg 
+                    bg-gray-800 
+                    text-white 
+                    border border-gray-700 
+                    focus:ring-2 focus:ring-red-accent focus:border-red-accent text-sm w-full md:w-auto
+                    appearance-none">
+                <option value="SalePrice">Ordenar por Precio de Oferta</option>
+                <option value="NormalPrice">Ordenar por Precio Normal</option>
+                <option value="Title">Ordenar por Título (A-Z)</option>
+            </select>
+        </div>
+    </section>
+
+    <main class="container mx-auto p-4 md:p-6 mt-6">
+
+        <div id="loading-indicator" class="text-center p-8 hidden">
+            <div class="flex items-center justify-center space-x-2">
+                <div class="animate-spin rounded-full h-10 w-10 border-t-4 border-red-accent border-opacity-50"></div>
+                <p class="text-lg text-red-accent">Cargando...</p>
+            </div>
+        </div>
+
+        <div id="error-message" class="text-center p-8 bg-red-900 border border-red-accent rounded-lg hidden">
+            <p class="text-xl font-semibold text-red-100">Error: No se pudo conectar a la API. Intenta nuevamente más tarde.</p>
+        </div>
+        
+        <div id="no-results-message" class="text-center p-8 hidden">
+            <p class="text-xl font-semibold text-gray-400">No se encontraron videojuegos con esos criterios de búsqueda.</p>
+        </div>
+
+        <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            </div>
+
+        <div class="text-center mt-8">
+            <button id="load-more-button" class="bg-blue-button hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg transition duration-150 hidden">
+                Ver más resultados
+            </button>
+        </div>
+    </main>
+
+    <div id="detail-modal" class="fixed inset-0 bg-black bg-opacity-80 z-50 flex justify-center items-center p-4 hidden" tabindex="-1">
+        <div class="bg-gray-card rounded-lg max-w-lg w-full p-6 shadow-2xl relative">
+            <button id="close-modal-button" class="absolute top-3 right-3 text-gray-400 hover:text-light-text text-3xl font-bold leading-none">&times;</button>
+            <h2 id="modal-title" class="text-3xl font-bold text-red-accent mb-4"></h2>
+            <img id="modal-image" src="" alt="Imagen del juego" class="w-full h-auto rounded-lg mb-4">
+            <div class="space-y-2">
+                <p class="text-gray-300">Tienda: <span id="modal-store-name" class="font-semibold text-light-text ml-2"></span></p>
+                <p class="text-gray-300">Precio Normal: <span id="modal-normal-price" class="line-through text-lg ml-2"></span></p>
+                <p class="text-green-price text-2xl font-semibold">Precio en Oferta: <span id="modal-sale-price" class="ml-2"></span></p>
+            </div>
+            <a id="modal-store-link" href="#" target="_blank" class="block w-full text-center bg-green-price hover:bg-green-700 text-white font-bold py-3 rounded-lg mt-6 transition duration-150">
+                Ir a la Tienda
+            </a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

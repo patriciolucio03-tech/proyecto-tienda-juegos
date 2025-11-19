@@ -1,0 +1,13 @@
+/* src/input.css */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Estilos personalizados para el fondo rojinegro */
+body {
+  /* Usamos valores directos para asegurar la compilación, coincidiendo con 'dark-background' */
+  background-color: #1a1a1a; 
+  background-image: linear-gradient(to bottom right, #1a1a1a, #440000); 
+  background-attachment: fixed;
+}
